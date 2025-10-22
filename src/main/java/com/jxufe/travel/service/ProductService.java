@@ -1,0 +1,58 @@
+package com.jxufe.travel.service;
+
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.jxufe.travel.mapper.ProductMapper;
+import com.jxufe.travel.pojo.Product;
+import jakarta.annotation.Resource;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.util.StringUtils;
+
+@Service
+@Transactional
+public class ProductService {
+
+    @Resource
+    private ProductMapper productMapper;
+
+    public Page<Product> findPage(int page, int size) {
+        Page<Product> productPage = productMapper.findProductPage(new Page<>(page, size));
+        return productPage;
+    }
+
+    public void add(Product product) {
+        productMapper.insert(product);
+    }
+
+    public Product findOne(Integer pid) {
+        Product product = productMapper.findOne(pid);
+        return product;
+    }
+
+    public void update(Product product) {
+        productMapper.updateById(product);
+    }
+
+    public void updateStatus(Integer pid) {
+        Product product = productMapper.selectById(pid);
+        product.setStatus(!product.getStatus());
+        productMapper.updateById(product);
+    }
+
+    public Page<Product> findProduct(Integer cid, String productName, int page, int size) {
+        QueryWrapper<Product> queryWrapper = new QueryWrapper<>();
+        if (cid != null) {
+            queryWrapper.eq("cid", cid);
+        }
+        if (StringUtils.hasText(productName)) {
+            queryWrapper.like("productName", productName);
+        }
+        // 启动的旅游产品
+        queryWrapper.eq("status", 1);
+        queryWrapper.orderByDesc("pid");
+
+        return productMapper.selectPage(new Page<>(page, size), queryWrapper);
+    }
+
+}

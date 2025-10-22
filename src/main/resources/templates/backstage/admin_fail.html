@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>登录失败</title>
+    <th:block th:replace="~{/backstage/common_resources::common_css}"></th:block>
+    <th:block th:replace="~{/backstage/common_resources::common_js}"></th:block>
+</head>
+
+<body class="hold-transition login-page">
+<div class="login-box">
+    <div class="login-logo">
+        <b>旅游网</b>后台管理系统
+    </div>
+    <!-- /.login-logo -->
+    <div class="login-box-body">
+        <p class="login-box-msg">登录系统</p>
+
+        <h2 style="text-align: center;">用户名或密码错误!!!</h2>
+        <h2 style="text-align: center;">请<a href="/backstage/admin_login">重新登录</a>!</h2>
+
+    </div>
+    <!-- /.login-box-body -->
+</div>
+<!-- /.login-box -->
+
+</body>
+
+</html>
